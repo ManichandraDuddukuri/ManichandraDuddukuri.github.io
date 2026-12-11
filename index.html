@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manichandra Duddukuri — AI Engineer & Full Stack Developer</title>
+<meta name="description" content="Manichandra Duddukuri — AI Engineer and Full Stack Developer building dashboards, AI apps and automations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--card:#0e0e0e;--line:#262626;--ink:#f5f5f5;--muted:#a3a3a3;--dim:#737373;--red:#f2382c;
+--serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",monospace;--pad:clamp(20px,4vw,72px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1720px;margin:0 auto;padding:0 var(--pad)}
+.red{color:var(--red)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.mark{font:500 22px var(--serif)}.mark span{color:var(--red)}
+.links{display:flex;gap:28px;font-size:14px;color:var(--muted)}.links a:hover{color:var(--ink)}
+.resume-btn{font-size:13px;border:1px solid var(--red);color:var(--red);padding:7px 16px;border-radius:999px}
+.resume-btn:hover{background:var(--red);color:#000}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding:90px 0 70px}
+.hero h1{font:400 clamp(56px,8vw,104px)/.95 var(--serif);margin:0;letter-spacing:-.02em}
+.hero h1 em{display:block;font-style:italic;color:var(--red)}
+.role{display:inline-block;margin-top:28px;border:1px solid #555;border-radius:999px;padding:10px 22px;font-size:16px}
+.hero p{color:var(--muted);max-width:520px;margin:22px 0 30px;font-size:17px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:500;font-size:15px}
+.btn.primary{background:var(--red);color:#000}.btn.primary:hover{background:#ff5246}
+.btn.ghost{border:1px solid #444}.btn.ghost:hover{border-color:var(--ink)}
+.photo{justify-self:end;width:100%;max-width:360px}
+.photo img{width:100%;height:auto;display:block}
+.status{display:flex;align-items:center;gap:8px;font:12px var(--mono);color:var(--muted);margin-bottom:22px;text-transform:uppercase;letter-spacing:.06em}
+.status i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:28px 20px;border-right:1px solid var(--line)}.stats div:last-child{border-right:0}
+.stats b{display:block;font:400 40px var(--serif);color:var(--red)}.stats span{font-size:13px;color:var(--muted)}
+
+/* sections */
+section{padding:100px 0 0}
+h2{font:400 clamp(44px,6vw,72px)/1 var(--serif);margin:0 0 50px;letter-spacing:-.02em}
+h2 em{color:var(--red)}
+.kicker{font:12px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
+
+/* background */
+.bg-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.block h3{display:flex;gap:10px;align-items:center;font:500 20px var(--sans);margin:0 0 22px}
+.block h3::before{content:"↳";color:var(--red)}
+.item{border-left:2px solid var(--line);padding:0 0 26px 22px;position:relative}
+.item::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--red)}
+.item.now::before{background:var(--red)}
+.item .when{font:12px var(--mono);color:var(--dim)}
+.item h4{margin:4px 0 2px;font-size:17px;font-weight:600}
+.item .where{color:var(--red);font-size:14px}
+.item p{color:var(--muted);font-size:14px;margin:8px 0 0}
+
+/* work */
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--red);transform:translateY(-3px)}
+.card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.card .cat{font:11px var(--mono);color:var(--red);text-transform:uppercase;letter-spacing:.08em}
+.card .badge{font:11px var(--mono);color:#22c55e;border:1px solid rgba(34,197,94,.4);border-radius:999px;padding:3px 10px}
+.card h3{font:500 24px var(--serif);margin:0 0 10px}
+.card p{color:var(--muted);font-size:14px;margin:0 0 18px}
+.card ul{flex:1;margin:0 0 18px;padding-left:18px;color:#d4d4d4;font-size:13.5px}.card li{margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font:11px var(--mono);color:#d4d4d4;background:#1a1a1a;border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+.card a.go{margin-top:18px;font-size:14px;color:var(--red)}.card a.go:hover{text-decoration:underline}
+
+.gh{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gh a{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px;transition:border-color .2s}
+.gh a:hover{border-color:var(--red)}
+.gh b{font:500 18px var(--serif)}.gh span{font-size:13px;color:var(--muted);flex:1}.gh i{font-style:normal;font-size:13px;color:var(--red);margin-top:8px}
+@media (max-width:900px){.gh{grid-template-columns:1fr 1fr}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.skill{padding:26px 24px 26px 0;border-bottom:1px solid var(--line)}
+.skill span{font:12px var(--mono);color:var(--red);text-transform:uppercase;letter-spacing:.08em}
+.skill p{margin:8px 0 0;font-size:16px}
+
+/* contact */
+.contact{padding:110px 0 60px}
+.contact-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px;margin-top:20px;padding-top:30px;border-top:1px solid var(--line)}
+.contact-grid span{display:block;font-size:13px;color:var(--dim);margin-bottom:6px}
+.contact-grid a,.contact-grid b{font-weight:400;font-size:15px;word-break:break-word}
+.contact-grid a:hover{color:var(--red)}
+.big-cta{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:30px}
+footer{border-top:1px solid var(--line);padding:24px 0;font:12px var(--mono);color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between}
+
+@media (max-width:900px){
+ .hero,.bg-grid{grid-template-columns:1fr}.photo{justify-self:center;max-width:260px;order:-1}
+ .work,.skills{grid-template-columns:1fr}.stats,.contact-grid{grid-template-columns:1fr 1fr}
+ .stats div:nth-child(2){border-right:0}.links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="mark" href="#top">M<span>D</span>.</a>
+  <div class="links"><a href="#background">Background</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  <a class="resume-btn" href="Manichandra_Duddukuri_Resume.pdf" download>Resume ↓</a>
+</div></nav>
+
+<main class="wrap" id="top">
+
+  <header class="hero">
+    <div>
+      <div class="status"><i></i> Open to opportunities · Hyderabad, India</div>
+      <h1>Manichandra <em>Duddukuri</em></h1>
+      <div class="role">AI Engineer / Full Stack Developer</div>
+      <p>I build AI apps, business dashboards and automations that real teams use every day, from the database to a live deployment.</p>
+      <div class="ctas">
+        <a class="btn primary" href="mailto:manichandraduddukuri97@gmail.com">Work with me ↗</a>
+        <a class="btn ghost" href="#work">See my work ↓</a>
+      </div>
+    </div>
+    <div class="photo"><img src="photo.png" alt="Manichandra Duddukuri"></div>
+  </header>
+
+  <div class="stats">
+    <div><b>8.20</b><span>B.Tech CGPA, Information Technology</span></div>
+    <div><b>15+</b><span>Client projects shipped at Freedom with AI</span></div>
+    <div><b>10+</b><span>Live apps &amp; automations in production</span></div>
+    <div><b>3 yrs</b><span>Building full stack apps (since 2023)</span></div>
+  </div>
+
+  <section id="background">
+    <div class="kicker">01 / Background</div>
+    <h2>My <em>Background</em></h2>
+    <div class="bg-grid">
+      <div class="block">
+        <h3>Work Experience</h3>
+        <div class="item now"><div class="when">Aug 2026 – Present</div><h4>AI Engineer</h4><div class="where">Freedom with AI</div>
+          <p>Build and deploy client dashboards, AI-calling integrations and workflow automations; own delivery from requirements to production.</p></div>
+        <div class="item"><div class="when">Apr 2026 – Jul 2026</div><h4>AI Intern</h4><div class="where">Freedom with AI</div>
+          <p>Built n8n automations, FastAPI dashboards and data reports for coaching and education clients.</p></div>
+        <div class="item"><div class="when">2024</div><h4>Artificial Intelligence Intern</h4><div class="where">SmartBridge</div>
+          <p>Short-term internship on AI concepts and applied machine learning.</p></div>
+        <div class="item"><div class="when">2023 – 2026</div><h4>Freelance Full Stack Developer</h4><div class="where">Independent</div>
+          <p>Web apps and websites for individual clients.</p></div>
+      </div>
+      <div class="block">
+        <h3>Education</h3>
+        <div class="item"><div class="when">B.Tech</div><h4>Information Technology</h4><div class="where">Seshadri Rao Gudlavalleru Engineering College</div>
+          <p>CGPA: <span class="red">8.20</span></p></div>
+        <div class="item"><div class="when">Class XII</div><h4>MPC</h4><div class="where">Sri Pratibha Junior College, Ongole</div>
+          <p>Percentage: <span class="red">82.5%</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="kicker">02 / Selected work</div>
+    <h2>My <em>Work</em></h2>
+    <div class="work">
+
+      <article class="card">
+        <div class="top"><span class="cat">Full stack · SaaS</span><span class="badge">● Live</span></div>
+        <h3>Outbound Calling Console</h3>
+        <p>Self-serve dashboard where businesses run automated voice-call campaigns and pay from a prepaid wallet.</p>
+        <ul><li>Wallet top-ups with online payments and GST invoices (PDF)</li><li>Campaigns, contact safety rules, payment reconciliation</li><li>Light/dark redesign; moved hosting with zero downtime</li></ul>
+        <div class="tags"><span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span><span>Cloudflare</span></div>
+        <a class="go" href="https://ivr.freedomwithai.com" target="_blank" rel="noreferrer">Open live app ↗ <span style="color:var(--dim)">(login required)</span></a>
+      </article>
+
+      <article class="card">
+        <div class="top"><span class="cat">AI · Computer vision</span><span class="badge">● Live</span></div>
+        <h3>VetAssist</h3>
+        <p>Web app that checks a photo of an animal's wound, rates how serious it is and suggests next steps.</p>
+        <ul><li>Image model at 93.8% accuracy</li><li>Login, pet records, history and reports</li><li>Deployed on Render</li></ul>
+        <div class="tags"><span>React</span><span>FastAPI</span><span>PyTorch</span><span>SQLite</span></div>
+        <a class="go" href="https://vetassist-9k75.onrender.com" target="_blank" rel="noreferrer">Open live app ↗</a>
+      </article>
+
+      <article class="card">
+        <div class="top"><span class="cat">Dashboard · Data</span><span class="badge">● Live</span></div>
+        <h3>Community Engagement Dashboard</h3>
+        <p>Password-protected dashboard that tracks members' engagement, purchases and weekly session attendance.</p>
+        <ul><li>Reads live data from Google Sheets with caching</li><li>Daily status snapshots and weekly charts</li><li>Docker on AWS with HTTPS</li></ul>
+        <div class="tags"><span>FastAPI</span><span>Docker</span><span>AWS</span><span>Google Sheets API</span></div>
+      </article>
+
+      <article class="card">
+        <div class="top"><span class="cat">Automation</span><span class="badge">● Live</span></div>
+        <h3>Webinar &amp; CRM Automations</h3>
+        <p>n8n workflows that connect Zoom, the CRM, AI voice calls and WhatsApp for coaching businesses.</p>
+        <ul><li>Tags attendees by how long they watched</li><li>AI call outcome → CRM tag → follow-up</li><li>Rebuilt a 99-step payments flow from Pabbly to n8n</li></ul>
+        <div class="tags"><span>n8n</span><span>Zoom API</span><span>GoHighLevel</span><span>WhatsApp</span></div>
+      </article>
+
+      <article class="card">
+        <div class="top"><span class="cat">Full stack · Operations</span><span class="badge">● Live</span></div>
+        <h3>Vendor Fulfilment Dashboard</h3>
+        <p>Dashboard where vendors see and update gift-kit orders for a membership programme, with one shared login.</p>
+        <ul><li>Order tracking for three kit types</li><li>Single sign-on across three zones</li></ul>
+        <div class="tags"><span>FastAPI</span><span>Python</span><span>AWS</span></div>
+      </article>
+
+      <article class="card">
+        <div class="top"><span class="cat">Data · Analytics</span></div>
+        <h3>AI-Calling Impact Reports</h3>
+        <p>Show-up lift, sales and ROI reports for AI calling campaigns, checked line by line against the raw call data.</p>
+        <ul><li>Found and fixed wrong figures before clients saw them</li><li>Excel workbooks and slide decks</li></ul>
+        <div class="tags"><span>Python</span><span>pandas</span><span>Excel</span></div>
+      </article>
+
+    </div>
+
+    <div class="kicker" style="margin-top:60px">Personal projects on GitHub</div>
+    <div class="gh">
+      <a href="https://github.com/ManichandraDuddukuri/House-Hunt" target="_blank" rel="noreferrer"><b>House Hunt</b><span>Rental home finder with search and listings</span><i>View code ↗</i></a>
+      <a href="https://github.com/ManichandraDuddukuri/Cam-Store" target="_blank" rel="noreferrer"><b>Cam Store</b><span>Camera shop with filters, search and cart</span><i>View code ↗</i></a>
+      <a href="https://github.com/ManichandraDuddukuri/iRevolution-A-Data-Driven-Exploration-of-Apples-iPhone-Impact-in-India-Using-Tableau-main" target="_blank" rel="noreferrer"><b>iRevolution</b><span>Tableau analysis of the iPhone's impact in India</span><i>View code ↗</i></a>
+      <a href="https://github.com/ManichandraDuddukuri" target="_blank" rel="noreferrer"><b>All repositories</b><span>github.com/ManichandraDuddukuri</span><i>Open GitHub ↗</i></a>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="kicker">03 / Skills</div>
+    <h2>My <em>Toolkit</em></h2>
+    <div class="skills">
+      <div class="skill"><span>Languages</span><p>Python · JavaScript · TypeScript · Java · SQL</p></div>
+      <div class="skill"><span>Front end</span><p>React · Next.js · Tailwind · HTML / CSS</p></div>
+      <div class="skill"><span>Back end</span><p>FastAPI · Node.js · Express · REST APIs</p></div>
+      <div class="skill"><span>Data</span><p>PostgreSQL · MySQL · MongoDB · SQLite</p></div>
+      <div class="skill"><span>AI / ML</span><p>PyTorch · scikit-learn · Computer vision · LLM APIs</p></div>
+      <div class="skill"><span>Cloud &amp; automation</span><p>AWS EC2 · Docker · Cloudflare · Render · n8n · Git</p></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="big-cta">
+      <div><div class="kicker">04 / Contact</div><h2 style="margin:0">Reach Out <br>to <em>Me</em></h2></div>
+      <a class="btn primary" href="mailto:manichandraduddukuri97@gmail.com">Let's collaborate ↗</a>
+    </div>
+    <div class="contact-grid">
+      <div><span>Email</span><a href="mailto:manichandraduddukuri97@gmail.com">manichandraduddukuri97@gmail.com</a></div>
+      <div><span>Phone</span><a href="tel:+917680842897">+91 76808 42897</a></div>
+      <div><span>Location</span><b>Hyderabad, India</b></div>
+      <div><span>Profiles</span><a href="https://www.linkedin.com/in/manichandraduddukuri/" target="_blank" rel="noreferrer">LinkedIn ↗</a> · <a href="https://github.com/ManichandraDuddukuri" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Manichandra Duddukuri</span><span>Built by hand</span></div></footer>
+</body>
+</html>
